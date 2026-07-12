@@ -4,6 +4,7 @@ const multer = require('multer')
 const path = require("path")
 const userController = require('../controller/userController')
 var { registerValidation, loginValidation } = require('../validations/userValidation')
+const { tokenChecker } = require("../server/helper")
 
 
 const storage = multer.diskStorage({
@@ -21,7 +22,10 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage })
 Router.post('/signUp', upload.single('image'), registerValidation, userController.addUser)
-Router.post('/signIn',  loginValidation, userController.login)
+Router.post('/signIn', loginValidation, userController.login)
 
+Router.use(tokenChecker)
+Router.post('/updateProfile', upload.single('image'), userController.updateProfile)
+Router.post('/updatePassword', userController.updatePassword)
 
 module.exports = Router

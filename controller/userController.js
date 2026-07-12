@@ -129,4 +129,55 @@ const login = async (req, res) => {
     }
 }
 
-module.exports = { addUser, login }
+const updateProfile = async (req, res) => {
+    try {
+        const { name, gender, contact, image, about } = req.body;
+        const user_id = req.user._id;
+
+        const updatedUser = await User.findByIdAndUpdate(
+            user_id,
+            { $set: { name, gender, contact, image, about } },
+            { new: true, runValidators: true }
+        );
+
+        if (!updatedUser) {
+            return res.status(400).json({ status: 400, success: false, msg: "User not found" });
+        }
+
+        return res.status(200).json({
+            status: 200,
+            success: true,
+            msg: "Profile updated successfully",
+            data: updatedUser
+        });
+    } catch (error) {
+        return res.status(500).json({ status: 500, success: false, msg: '', data: {}, error: error.message });
+    }
+}
+
+const updatePassword = async (req, res) => {
+    try {
+        const { old_password, new_password } = req.body;
+        const user_id = req.user._id;
+
+        const user = await User.findById(user_id);
+        if (!user) {
+            return res.status(400).json({ status: 400, success: false, msg: "User not found" });
+        }
+
+        const is_valid_pass = bcrypt.compareSync(old_password, user.password);
+        if (!is_valid_pass) {
+            return res.status(400).json({ status: 400, success: false, msg: "Incorrect old password" });
+        }
+
+        const hashPassword = bcrypt.hashSync(new_password, 10);
+        user.password = hashPassword;
+        await user.save();
+
+        return res.status(200).json({ status: 200, success: true, msg: "Password updated successfully", data: {} });
+    } catch (error) {
+        return res.status(500).json({ status: 500, success: false, msg: '', data: {}, error: error.message });
+    }
+}
+
+module.exports = { addUser, login, updateProfile, updatePassword }

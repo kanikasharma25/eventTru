@@ -4,7 +4,7 @@ const multer = require('multer')
 const path = require("path")
 const eventController = require('../controller/eventController')
 const { addEventValidation, editEventValidation } = require("../validations/eventValidation")
-const { tokenChecker} = require("../server/helper")
+const { tokenChecker } = require("../server/helper")
 
 
 const storage = multer.diskStorage({
@@ -23,9 +23,14 @@ const storage = multer.diskStorage({
 const upload = multer({ storage: storage })
 Router.get('/detail/:id', eventController.eventDetail)
 Router.use(tokenChecker)
+Router.get('/home', eventController.home)
 Router.post('/add', upload.single('image'), addEventValidation, eventController.addEvent)
 Router.post('/edit/:id', upload.single('image'), editEventValidation, eventController.editEvent)
 Router.post('/delete/:id', eventController.deleteEvent)
+Router.post('/join', eventController.joinRequest)
+Router.post('/handleRequest', eventController.handleRequest)
+Router.get('/requests/:event_id', eventController.eventRequests)
+Router.get('/myEvents', eventController.myEvents)
 
 
 
