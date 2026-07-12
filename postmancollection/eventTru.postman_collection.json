@@ -1,0 +1,468 @@
+{
+	"info": {
+		"_postman_id": "d9f621d8-a774-4638-9773-0b9c6941e88e",
+		"name": "eventTru",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "29321027",
+		"_collection_link": "https://www.postman.com/universal-resonance-336770/workspace/my-workspace/collection/29321027-d9f621d8-a774-4638-9773-0b9c6941e88e?action=share&source=collection_link&creator=29321027"
+	},
+	"item": [
+		{
+			"name": "users",
+			"item": [
+				{
+					"name": "signUp",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/C:/Users/MY/Desktop/profile.jpg"
+								},
+								{
+									"key": "name",
+									"value": "qwerty",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "qwerty123@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "pass123",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "male",
+									"type": "text"
+								},
+								{
+									"key": "contact",
+									"value": "+91 9988776655",
+									"type": "text"
+								},
+								{
+									"key": "about",
+									"value": "dummy text",
+									"type": "text"
+								}
+							]
+						},
+						"url": "localhost:5001/user/signUp"
+					},
+					"response": []
+				},
+				{
+					"name": "signIn",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "email",
+									"value": "qwerty@gmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "pass123",
+									"type": "text"
+								}
+							]
+						},
+						"url": "localhost:5001/user/signIn"
+					},
+					"response": []
+				},
+				{
+					"name": "updateProfile",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{json_web_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/C:/Users/MY/Desktop/profile.jpg"
+								},
+								{
+									"key": "name",
+									"value": "Updated Name",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "female",
+									"type": "text"
+								},
+								{
+									"key": "contact",
+									"value": "+91 1234567890",
+									"type": "text"
+								},
+								{
+									"key": "about",
+									"value": "updated text",
+									"type": "text"
+								}
+							]
+						},
+						"url": "localhost:5001/user/updateProfile"
+					},
+					"response": []
+				},
+				{
+					"name": "updatePassword",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{json_web_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "old_password",
+									"value": "pass123",
+									"type": "text"
+								},
+								{
+									"key": "new_password",
+									"value": "newpass123",
+									"type": "text"
+								}
+							]
+						},
+						"url": "localhost:5001/user/updatePassword"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "events",
+			"item": [
+				{
+					"name": "add",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{json_web_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "event 4",
+									"type": "text"
+								},
+								{
+									"key": "date",
+									"value": "2026-08-01",
+									"type": "text"
+								},
+								{
+									"key": "time",
+									"value": "12:50PM",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "description",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/C:/Users/MY/Desktop/profile.jpg"
+								},
+								{
+									"key": "fee",
+									"value": "250",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "address",
+									"type": "text"
+								}
+							]
+						},
+						"url": "localhost:5001/event/add"
+					},
+					"response": []
+				},
+				{
+					"name": "edit",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{json_web_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "title",
+									"value": "event 1 edit",
+									"type": "text"
+								},
+								{
+									"key": "date",
+									"value": "2026-08-01",
+									"type": "text"
+								},
+								{
+									"key": "time",
+									"value": "12:50PM",
+									"type": "text"
+								},
+								{
+									"key": "description",
+									"value": "description edit",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": []
+								},
+								{
+									"key": "fee",
+									"value": "25",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "address edit",
+									"type": "text"
+								}
+							]
+						},
+						"url": "localhost:5001/event/edit/6a536915d8854f7706ae5272"
+					},
+					"response": []
+				},
+				{
+					"name": "delete",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{json_web_token}}",
+								"type": "text"
+							}
+						],
+						"url": "localhost:5001/event/delete/6a536915d8854f7706ae5272"
+					},
+					"response": []
+				},
+				{
+					"name": "detail",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "localhost:5001/event/detail/6a536915d8854f7706ae5272"
+					},
+					"response": []
+				},
+				{
+					"name": "home",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:5001/event/home?page=1&limit=20",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"event",
+								"home"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "20"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "join",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{json_web_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "event_id",
+									"value": "6a536915d8854f7706ae5272",
+									"type": "text"
+								}
+							]
+						},
+						"url": "localhost:5001/event/join"
+					},
+					"response": []
+				},
+				{
+					"name": "handleRequest",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{json_web_token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "request_id",
+									"value": "REQ_ID",
+									"type": "text"
+								},
+								{
+									"key": "status",
+									"value": "accepted",
+									"type": "text"
+								}
+							]
+						},
+						"url": "localhost:5001/event/handleRequest"
+					},
+					"response": []
+				},
+				{
+					"name": "requests",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{json_web_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:5001/event/requests/6a536915d8854f7706ae5272?page=1&limit=10",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"event",
+								"requests",
+								"6a536915d8854f7706ae5272"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "myEvents",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "{{json_web_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "localhost:5001/event/myEvents?page=1&limit=10&search=event",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"event",
+								"myEvents"
+							],
+							"query": [
+								{
+									"key": "page",
+									"value": "1"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "search",
+									"value": "event"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
